@@ -1,9 +1,9 @@
+from PySide6.QtCore import Qt
+from PySide6.QtGui import QFont
 from PySide6.QtWidgets import (
     QWidget, QLabel, QVBoxLayout, QGridLayout, QScrollArea,
     QFrame, QPushButton, QHBoxLayout, QSizePolicy
 )
-from PySide6.QtGui import QFont
-from PySide6.QtCore import Qt
 
 
 def _hline():
@@ -69,17 +69,14 @@ class HelpWindow(QWidget):
         self.setFixedSize(700, 500)
         self.setWindowFlags(self.windowFlags() | Qt.WindowStaysOnTopHint)
 
-        # Корневой лэйаут
         root = QVBoxLayout(self)
         root.setContentsMargins(12, 12, 12, 12)
         root.setSpacing(10)
 
-        # Прокручиваемая область (на случай маленьких экранов)
         content = QWidget()
         content_layout = QVBoxLayout(content)
         content_layout.setSpacing(10)
 
-        # --- Раздел: Управление телесуфлёром
         content_layout.addWidget(_title("Управление телесуфлёром"))
         grid = QGridLayout()
         grid.setHorizontalSpacing(18)
@@ -91,7 +88,6 @@ class HelpWindow(QWidget):
         content_layout.addLayout(grid)
         content_layout.addWidget(_hline())
 
-        # --- Раздел: Настройка параметров
         content_layout.addWidget(_title("Настройка параметров"))
         grid2 = QGridLayout()
         grid2.setHorizontalSpacing(18)
@@ -105,7 +101,6 @@ class HelpWindow(QWidget):
         content_layout.addLayout(grid2)
         content_layout.addWidget(_hline())
 
-        # --- Раздел: Прочее
         content_layout.addWidget(_title("Прочее"))
         grid3 = QGridLayout()
         grid3.setHorizontalSpacing(18)
@@ -116,7 +111,6 @@ class HelpWindow(QWidget):
         _row(grid3, 1, "H", "Показать это окно справки")
         content_layout.addLayout(grid3)
 
-        # Низ: кнопка закрытия
         footer = QHBoxLayout()
         footer.addStretch(1)
         close_btn = QPushButton("Закрыть (Esc)")
@@ -124,13 +118,11 @@ class HelpWindow(QWidget):
         footer.addWidget(close_btn)
         content_layout.addLayout(footer)
 
-        # Сборка скролла
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
         scroll.setWidget(content)
         root.addWidget(scroll)
 
-        # Небольшой общий стиль
         self.setStyleSheet("""
             QWidget { color: #e6e6e6; background: #1d1f21; }
             QFrame { color: #666; }
@@ -144,6 +136,7 @@ class HelpWindow(QWidget):
             QPushButton:hover { background: #3a3e42; }
             QPushButton:pressed { background: #4a4f55; }
         """)
+
 
     # Закрытие по Esc (чтобы не мучиться с мышкой)
     def keyPressEvent(self, e):
